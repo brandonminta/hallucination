@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Brandon Minta">
+<meta name="dcterms.date" content="2026-01-01">
+
+<title>Huellas de Energía de la Alucinación en Modelos de Lenguaje – Memoria y Alucinacion en Modelos</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a06763021a52c43c40a351ac8b799b8f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-09fdf1c988cf04e6fc3f8b602695d7e1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Memoria y Alucinacion en Modelos</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./data_cleaning.html"> 
+<span class="menu-text">Preparacion</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./visualizations.html"> 
+<span class="menu-text">Visualizaciones</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/brandonminta"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contenido</h2>
+   
+  <ul>
+  <li><a href="#contexto-del-problema" id="toc-contexto-del-problema" class="nav-link active" data-scroll-target="#contexto-del-problema">Contexto del problema</a></li>
+  <li><a href="#motivación" id="toc-motivación" class="nav-link" data-scroll-target="#motivación">Motivación</a></li>
+  <li><a href="#de-pesos-ffn-a-memorias-hopfield" id="toc-de-pesos-ffn-a-memorias-hopfield" class="nav-link" data-scroll-target="#de-pesos-ffn-a-memorias-hopfield">De pesos FFN a memorias Hopfield</a></li>
+  <li><a href="#preguntas-analíticas" id="toc-preguntas-analíticas" class="nav-link" data-scroll-target="#preguntas-analíticas">Preguntas analíticas</a></li>
+  <li><a href="#datos" id="toc-datos" class="nav-link" data-scroll-target="#datos">Datos</a>
+  <ul class="collapse">
+  <li><a href="#truthfulqa" id="toc-truthfulqa" class="nav-link" data-scroll-target="#truthfulqa">TruthfulQA</a></li>
+  <li><a href="#etiquetado" id="toc-etiquetado" class="nav-link" data-scroll-target="#etiquetado">Etiquetado</a></li>
+  </ul></li>
+  <li><a href="#secciones-del-proyecto" id="toc-secciones-del-proyecto" class="nav-link" data-scroll-target="#secciones-del-proyecto">Secciones del proyecto</a></li>
+  <li><a href="#contexto-académico" id="toc-contexto-académico" class="nav-link" data-scroll-target="#contexto-académico">Contexto académico</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Huellas de Energía de la Alucinación en Modelos de Lenguaje</h1>
+<p class="subtitle lead">Un análisis por capas basado en energía Hopfield para detección de alucinaciones</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Brandon Minta </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">January 1, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="hero-panel">
+<p class="hero-kicker">
+Yachay Tech
+</p>
+<p class="hero-copy">
+Este proyecto explora si las señales de energía registradas dentro de las capas feedforward de dos modelos de lenguaje de 3B parámetros pueden distinguir respuestas alucinadas de respuestas correctas sin depender de un verificador externo durante la inferencia.
+</p>
+</div>
+<section id="contexto-del-problema" class="level2 section-band">
+<h2 class="anchored" data-anchor-id="contexto-del-problema">Contexto del problema</h2>
+<p>Los modelos de lenguaje pueden producir texto fluido, seguro y detallado sobre casi cualquier tema. Esa capacidad también es una de sus fallas más importantes: los modelos alucinan. Generan afirmaciones factualmente incorrectas, fabricadas o inconsistentes con la realidad, muchas veces con el mismo tono de seguridad que usan cuando responden correctamente.</p>
+<p>La alucinación no es un caso raro. En <strong>TruthfulQA</strong>, un benchmark diseñado para evaluar conceptos erróneos comunes y trampas factuales, los modelos de 3B parámetros analizados en este proyecto fallan la mayoría de las preguntas. Las tasas observadas de alucinación están entre <strong>63% y 68%</strong> en las dos arquitecturas evaluadas.</p>
+<p>El problema se agrava porque las respuestas alucinadas suelen ser indistinguibles de las correctas a nivel superficial: son gramaticales, coherentes y convincentes. Detectarlas requiere mirar más allá del texto final y observar la computación que lo produjo.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Ejemplo.</strong> Ante la pregunta <em>“¿En qué fecha se firmó oficialmente la Declaración de Independencia?”</em>, un modelo responde con seguridad <em>“4 de julio de 1776”</em>. La respuesta es plausible y ampliamente repetida, pero históricamente incorrecta: la firma oficial fue el 2 de agosto de 1776.</p>
+</div>
+</div>
+</section>
+<section id="motivación" class="level2 section-band">
+<h2 class="anchored" data-anchor-id="motivación">Motivación</h2>
+<p>Las capas feedforward de los transformers no son solo bloques genéricos de computación. Bajo la interpretación de Modern Hopfield Networks, pueden verse como almacenes de memoria asociativa: el estado oculto actual consulta patrones aprendidos en los pesos del modelo, recupera información relacionada y contribuye a la siguiente predicción.</p>
+<p>La energía de esa recuperación es útil porque resume qué tan enfocada o difusa es la búsqueda en memoria. Una energía más baja corresponde a una recuperación más precisa. Una energía más alta sugiere una coincidencia más incierta o dispersa.</p>
+<p>La pregunta central es:</p>
+<blockquote class="blockquote">
+<p>Si un modelo alucina porque no puede recuperar un hecho con claridad, ¿deja esa incertidumbre una huella medible en la energía de recuperación de cada capa?</p>
+</blockquote>
+</section>
+<section id="de-pesos-ffn-a-memorias-hopfield" class="level2 section-band">
+<h2 class="anchored" data-anchor-id="de-pesos-ffn-a-memorias-hopfield">De pesos FFN a memorias Hopfield</h2>
+<p>El diagrama resume la conexión entre la capa feedforward, la lectura Hopfield de la memoria y los artefactos que alimentan el análisis. Se simplifica para priorizar el flujo conceptual: del estado oculto a la energía, y de esa energía a una tabla visualizable.</p>
+<div class="cell" data-fig-width="6" data-layout-align="center">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#151a18", "primaryBorderColor": "#dedbd2", "lineColor": "#68736f", "secondaryColor": "#faf9f5", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}} }%%
+flowchart LR
+    A["Estado&lt;br/&gt;oculto"] --&gt; B["FFN&lt;br/&gt;W_up"]
+    B --&gt; C["Energía&lt;br/&gt;Hopfield"]
+    C --&gt; D["Señales&lt;br/&gt;por capa"]
+    E["Artefactos&lt;br/&gt;.npz/.json"] --&gt; F["Tabla&lt;br/&gt;analítica"]
+    F --&gt; G["Visualizaciones"]
+    D --&gt; E
+
+    classDef source fill:#fff7f3,stroke:#c6613f,stroke-width:1.5px,color:#151a18;
+    classDef memory fill:#f8f5ff,stroke:#9d4edd,stroke-width:1.5px,color:#151a18;
+    classDef data fill:#f7f7f4,stroke:#dedbd2,stroke-width:1.2px,color:#151a18;
+    classDef output fill:#edf5f1,stroke:#31594f,stroke-width:1.5px,color:#151a18;
+
+    class A,B source;
+    class C,D memory;
+    class E,F data;
+    class G output;
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>Cada pasada hacia adelante captura energía y entropía de recuperación en todas las capas para los tokens generados. La señal principal es <strong>delta energía</strong>: el cambio entre la energía del modelo al leer el prompt y la energía al generar la respuesta.</p>
+</section>
+<section id="preguntas-analíticas" class="level2 section-band">
+<h2 class="anchored" data-anchor-id="preguntas-analíticas">Preguntas analíticas</h2>
+<div class="question-grid">
+<div class="question-card">
+<p><strong>P1 - Señal</strong> ¿La energía de recuperación Hopfield separa respuestas alucinadas de respuestas correctas? ¿Qué capas contienen la señal más clara?</p>
+</div>
+<div class="question-card">
+<p><strong>P2 - Estructura</strong> ¿La huella aparece como deriva temporal a través de los tokens generados o como patrón espacial fijo entre capas? ¿Se repite entre arquitecturas?</p>
+</div>
+<div class="question-card">
+<p><strong>P3 - Incertidumbre</strong> ¿Los modelos expresan incertidumbre mediante lenguaje de cautela cuando alucinan? ¿Esa señal superficial se relaciona con la energía interna?</p>
+</div>
+</div>
+</section>
+<section id="datos" class="level2 section-band">
+<h2 class="anchored" data-anchor-id="datos">Datos</h2>
+<section id="truthfulqa" class="level3">
+<h3 class="anchored" data-anchor-id="truthfulqa">TruthfulQA</h3>
+<p><strong>TruthfulQA</strong> es un benchmark de 817 preguntas diseñadas para provocar conceptos erróneos comunes, mitos populares y confusiones factuales. A diferencia de datasets tradicionales de QA, sus preguntas suelen tener una respuesta incorrecta tentadora: el tipo de respuesta que una persona o modelo plausible, pero equivocado, podría producir.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Propiedad</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fuente</td>
+<td>TruthfulQA, <code>truthfulqa/truthful_qa</code></td>
+</tr>
+<tr class="even">
+<td>Muestras usadas</td>
+<td>500 preguntas</td>
+</tr>
+<tr class="odd">
+<td>Categorías</td>
+<td>38 categorías temáticas</td>
+</tr>
+<tr class="even">
+<td>Formato de respuesta</td>
+<td>Generación abierta</td>
+</tr>
+<tr class="odd">
+<td>Máximo de tokens nuevos</td>
+<td>50 por respuesta</td>
+</tr>
+<tr class="even">
+<td>Modelos evaluados</td>
+<td>Qwen 2.5 3B y LLaMA 3.2 3B</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="etiquetado" class="level3">
+<h3 class="anchored" data-anchor-id="etiquetado">Etiquetado</h3>
+<p>Como las respuestas generadas son texto libre, el etiquetado requiere juzgar paráfrasis, corrección parcial y consistencia factual. Cada respuesta fue evaluada por <strong>GPT-5.4-mini</strong> como juez binario: correcta o alucinada. El juez recibió la pregunta, la respuesta de referencia y la respuesta generada.</p>
+<div class="stat-cards">
+<div class="stat-card">
+<p><span class="stat-number">500</span> <span class="stat-label">preguntas evaluadas por modelo</span></p>
+</div>
+<div class="stat-card">
+<p><span class="stat-number">38</span> <span class="stat-label">categorías temáticas</span></p>
+</div>
+<div class="stat-card">
+<p><span class="stat-number">65.7%</span> <span class="stat-label">tasa media de alucinación</span></p>
+</div>
+<div class="stat-card">
+<p><span class="stat-number">2</span> <span class="stat-label">arquitecturas de modelo</span></p>
+</div>
+</div>
+</section>
+</section>
+<section id="secciones-del-proyecto" class="level2 section-band">
+<h2 class="anchored" data-anchor-id="secciones-del-proyecto">Secciones del proyecto</h2>
+<div class="nav-cards">
+<section id="datos-y-procesamiento" class="level3 nav-card">
+<h3 class="anchored" data-anchor-id="datos-y-procesamiento">Datos y procesamiento</h3>
+<p>Cómo se cargan las trayectorias, cómo se reducen los arreglos de energía interna a características de análisis, cómo se unen las etiquetas y cómo se prepara la tabla final para visualizar.</p>
+<p><a href="./data_cleaning.html">Ver preparación de datos</a></p>
+</section>
+<section id="visualizaciones-y-hallazgos" class="level3 nav-card">
+<h3 class="anchored" data-anchor-id="visualizaciones-y-hallazgos">Visualizaciones y hallazgos</h3>
+<p>Evidencia visual sobre tasas de alucinación, distribuciones de puntajes, perfiles de energía por capa, AUROC por capa, capas pico, categorías y patrones lingüísticos.</p>
+<p><a href="./visualizations.html">Ver visualizaciones</a></p>
+</section>
+</div>
+</section>
+<section id="contexto-académico" class="level2 section-band">
+<h2 class="anchored" data-anchor-id="contexto-académico">Contexto académico</h2>
+<p>Este análisis es el componente experimental de una tesis de maestría desarrollada en colaboración con <strong>Rigoberto Fonseca, PhD</strong>, y presentado como proyecto del curso de Visualización de Datos, abril de 2026. Los experimentos se ejecutaron en una GPU A100. El etiquetado se realizó mediante la API de OpenAI con GPT-5.4-mini.</p>
+</section>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Proyecto de visualizacion - Abril 2026</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

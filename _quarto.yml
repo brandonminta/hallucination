@@ -1,0 +1,41 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - data_cleaning.qmd
+    - visualizations.qmd
+
+website:
+  title: "Memoria y Alucinacion en Modelos"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Inicio
+      - href: data_cleaning.qmd
+        text: Preparacion
+      - href: visualizations.qmd
+        text: Visualizaciones
+    right:
+      - icon: github
+        href: https://github.com/brandonminta
+  page-footer:
+    center: "Proyecto de visualizacion - Abril 2026"
+
+format:
+  html:
+    theme: flatly
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    toc-title: "Contenido"
+    toc-location: right
+    smooth-scroll: true
+    highlight-style: github
+    code-fold: true
+    code-summary: "Mostrar codigo"
+    fig-align: center
+
+execute:
+  warning: false
+  message: false

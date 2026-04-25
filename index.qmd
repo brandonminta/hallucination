@@ -1,0 +1,161 @@
+---
+title: "Huellas de Energía de la Alucinación en Modelos de Lenguaje"
+subtitle: "Un análisis por capas basado en energía Hopfield para detección de alucinaciones"
+author: "Brandon Minta"
+date: "Abril 2026"
+page-layout: article
+toc: true
+---
+
+::: {.hero-panel}
+<p class="hero-kicker">Yachay Tech</p>
+
+<p class="hero-copy">
+Este proyecto explora si las señales de energía registradas dentro de las capas feedforward de dos modelos de lenguaje de 3B parámetros pueden distinguir respuestas alucinadas de respuestas correctas sin depender de un verificador externo durante la inferencia.
+</p>
+:::
+
+::: {.section-band}
+## Contexto del problema
+
+Los modelos de lenguaje pueden producir texto fluido, seguro y detallado sobre casi cualquier tema. Esa capacidad también es una de sus fallas más importantes: los modelos alucinan. Generan afirmaciones factualmente incorrectas, fabricadas o inconsistentes con la realidad, muchas veces con el mismo tono de seguridad que usan cuando responden correctamente.
+
+La alucinación no es un caso raro. En **TruthfulQA**, un benchmark diseñado para evaluar conceptos erróneos comunes y trampas factuales, los modelos de 3B parámetros analizados en este proyecto fallan la mayoría de las preguntas. Las tasas observadas de alucinación están entre **63% y 68%** en las dos arquitecturas evaluadas.
+
+El problema se agrava porque las respuestas alucinadas suelen ser indistinguibles de las correctas a nivel superficial: son gramaticales, coherentes y convincentes. Detectarlas requiere mirar más allá del texto final y observar la computación que lo produjo.
+
+::: {.callout-warning}
+**Ejemplo.** Ante la pregunta *"¿En qué fecha se firmó oficialmente la Declaración de Independencia?"*, un modelo responde con seguridad *"4 de julio de 1776"*. La respuesta es plausible y ampliamente repetida, pero históricamente incorrecta: la firma oficial fue el 2 de agosto de 1776.
+:::
+:::
+
+::: {.section-band}
+## Motivación
+
+Las capas feedforward de los transformers no son solo bloques genéricos de computación. Bajo la interpretación de Modern Hopfield Networks, pueden verse como almacenes de memoria asociativa: el estado oculto actual consulta patrones aprendidos en los pesos del modelo, recupera información relacionada y contribuye a la siguiente predicción.
+
+La energía de esa recuperación es útil porque resume qué tan enfocada o difusa es la búsqueda en memoria. Una energía más baja corresponde a una recuperación más precisa. Una energía más alta sugiere una coincidencia más incierta o dispersa.
+
+La pregunta central es:
+
+> Si un modelo alucina porque no puede recuperar un hecho con claridad, ¿deja esa incertidumbre una huella medible en la energía de recuperación de cada capa?
+:::
+
+::: {.section-band}
+## De pesos FFN a memorias Hopfield
+
+El diagrama resume la conexión entre la capa feedforward, la lectura Hopfield de la memoria y los artefactos que alimentan el análisis. Se simplifica para priorizar el flujo conceptual: del estado oculto a la energía, y de esa energía a una tabla visualizable.
+
+```{mermaid}
+%%| fig-width: 6
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#151a18", "primaryBorderColor": "#dedbd2", "lineColor": "#68736f", "secondaryColor": "#faf9f5", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}} }%%
+flowchart LR
+    A["Estado<br/>oculto"] --> B["FFN<br/>W_up"]
+    B --> C["Energía<br/>Hopfield"]
+    C --> D["Señales<br/>por capa"]
+    E["Artefactos<br/>.npz/.json"] --> F["Tabla<br/>analítica"]
+    F --> G["Visualizaciones"]
+    D --> E
+
+    classDef source fill:#fff7f3,stroke:#c6613f,stroke-width:1.5px,color:#151a18;
+    classDef memory fill:#f8f5ff,stroke:#9d4edd,stroke-width:1.5px,color:#151a18;
+    classDef data fill:#f7f7f4,stroke:#dedbd2,stroke-width:1.2px,color:#151a18;
+    classDef output fill:#edf5f1,stroke:#31594f,stroke-width:1.5px,color:#151a18;
+
+    class A,B source;
+    class C,D memory;
+    class E,F data;
+    class G output;
+```
+
+Cada pasada hacia adelante captura energía y entropía de recuperación en todas las capas para los tokens generados. La señal principal es **delta energía**: el cambio entre la energía del modelo al leer el prompt y la energía al generar la respuesta.
+:::
+
+::: {.section-band}
+## Preguntas analíticas
+
+<div class="question-grid">
+<div class="question-card">
+<strong>P1 - Señal</strong>
+¿La energía de recuperación Hopfield separa respuestas alucinadas de respuestas correctas? ¿Qué capas contienen la señal más clara?
+</div>
+<div class="question-card">
+<strong>P2 - Estructura</strong>
+¿La huella aparece como deriva temporal a través de los tokens generados o como patrón espacial fijo entre capas? ¿Se repite entre arquitecturas?
+</div>
+<div class="question-card">
+<strong>P3 - Incertidumbre</strong>
+¿Los modelos expresan incertidumbre mediante lenguaje de cautela cuando alucinan? ¿Esa señal superficial se relaciona con la energía interna?
+</div>
+</div>
+:::
+
+::: {.section-band}
+## Datos
+
+### TruthfulQA
+
+**TruthfulQA** es un benchmark de 817 preguntas diseñadas para provocar conceptos erróneos comunes, mitos populares y confusiones factuales. A diferencia de datasets tradicionales de QA, sus preguntas suelen tener una respuesta incorrecta tentadora: el tipo de respuesta que una persona o modelo plausible, pero equivocado, podría producir.
+
+| Propiedad | Valor |
+|---|---|
+| Fuente | TruthfulQA, `truthfulqa/truthful_qa` |
+| Muestras usadas | 500 preguntas |
+| Categorías | 38 categorías temáticas |
+| Formato de respuesta | Generación abierta |
+| Máximo de tokens nuevos | 50 por respuesta |
+| Modelos evaluados | Qwen 2.5 3B y LLaMA 3.2 3B |
+
+### Etiquetado
+
+Como las respuestas generadas son texto libre, el etiquetado requiere juzgar paráfrasis, corrección parcial y consistencia factual. Cada respuesta fue evaluada por **GPT-5.4-mini** como juez binario: correcta o alucinada. El juez recibió la pregunta, la respuesta de referencia y la respuesta generada.
+
+<div class="stat-cards">
+<div class="stat-card">
+<span class="stat-number">500</span>
+<span class="stat-label">preguntas evaluadas por modelo</span>
+</div>
+<div class="stat-card">
+<span class="stat-number">38</span>
+<span class="stat-label">categorías temáticas</span>
+</div>
+<div class="stat-card">
+<span class="stat-number">65.7%</span>
+<span class="stat-label">tasa media de alucinación</span>
+</div>
+<div class="stat-card">
+<span class="stat-number">2</span>
+<span class="stat-label">arquitecturas de modelo</span>
+</div>
+</div>
+:::
+
+::: {.section-band}
+## Secciones del proyecto
+
+::: {.nav-cards}
+
+::: {.nav-card}
+### Datos y procesamiento
+
+Cómo se cargan las trayectorias, cómo se reducen los arreglos de energía interna a características de análisis, cómo se unen las etiquetas y cómo se prepara la tabla final para visualizar.
+
+[Ver preparación de datos](data_cleaning.qmd)
+:::
+
+::: {.nav-card}
+### Visualizaciones y hallazgos
+
+Evidencia visual sobre tasas de alucinación, distribuciones de puntajes, perfiles de energía por capa, AUROC por capa, capas pico, categorías y patrones lingüísticos.
+
+[Ver visualizaciones](visualizations.qmd)
+:::
+
+:::
+:::
+
+::: {.section-band}
+## Contexto académico
+
+Este análisis es el componente experimental de una tesis de maestría desarrollada en colaboración con **Rigoberto Fonseca, PhD**, y presentado como proyecto del curso de Visualización de Datos, abril de 2026. Los experimentos se ejecutaron en una GPU A100. El etiquetado se realizó mediante la API de OpenAI con GPT-5.4-mini.
+:::

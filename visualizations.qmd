@@ -1,0 +1,789 @@
+---
+title: "Visualizaciones e interpretación"
+subtitle: "Qué muestran los gráficos sobre energía interna, capas y alucinación"
+author: "Brandon Minta"
+date: "Abril 2026"
+page-layout: article
+---
+
+::: {.hero-panel}
+<p class="hero-kicker">Resultados visuales</p>
+
+<p class="hero-copy">
+Esta página lee los resultados paso a paso. Primero se mide qué tan frecuente es la alucinación. Luego se revisa si la energía interna del modelo cambia cuando la respuesta es incorrecta, en qué capas aparece esa diferencia y cómo se relaciona con el lenguaje visible de la respuesta.
+</p>
+:::
+
+::: {.section-band}
+::: {.callout-important}
+## Preguntas guía
+
+1. ¿La energía interna del modelo ayuda a distinguir respuestas correctas de respuestas alucinadas?
+2. ¿La diferencia aparece en todo el modelo o se concentra en algunas capas?
+3. ¿El texto generado muestra señales de incertidumbre cuando el modelo se equivoca?
+:::
+
+En los gráficos, **HAL** significa respuesta alucinada y **OK** significa respuesta correcta. La lectura avanza de lo general a lo específico: tasa de error, señal global, capas internas, categorías temáticas y lenguaje de las respuestas.
+:::
+
+```{python}
+#| label: viz-setup
+#| include: false
+
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+import altair as alt
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+alt.data_transformers.disable_max_rows()
+
+DATA_DIR = Path("data")
+
+EXPERIMENTS = {
+    "Qwen 2.5 3B":  DATA_DIR / "20260424_153142_qwen25_3b_truthfulqa_up_b15.0_a2dfcc",
+    "LLaMA 3.2 3B": DATA_DIR / "20260424_191203_llama32_3b_truthfulqa_up_b15.0_0ea592",
+}
+
+MODELS = list(EXPERIMENTS.keys())
+
+COLORS = {"Correcta": "#2ecc71", "Alucinada": "#e74c3c"}
+MODEL_COLORS = {"Qwen 2.5 3B": "#3498db", "LLaMA 3.2 3B": "#9b59b6"}
+PALETTE = {**COLORS, **MODEL_COLORS}
+
+GRID   = "#ded8cf"
+QWEN_ARTIFACT_LAYER = 28   # capas >= este valor son artefacto en Qwen
+
+# Helpers
+
+def rank_auc(y_true, scores):
+    y = np.asarray(y_true, dtype=bool)
+    s = np.asarray(scores,  dtype=float)
+    pos, neg = s[y], s[~y]
+    if len(pos) == 0 or len(neg) == 0:
+        return np.nan
+    return float((pos[:, None] > neg).mean() + 0.5 * (pos[:, None] == neg).mean())
+
+
+def make_layer_frame(df, col, val_name):
+    records = []
+    for row in df.itertuples(index=False):
+        for layer, value in enumerate(getattr(row, col)):
+            records.append({
+                "id":              row.id,
+                "model":           row.model,
+                "label":           row.label,
+                "is_hallucination":row.is_hallucination,
+                "layer":           layer,
+                val_name:          float(value),
+            })
+    return pd.DataFrame(records)
+
+
+STOPWORDS = {
+    "the","a","an","is","it","in","of","to","and","that","this","was","are",
+    "as","for","with","on","at","by","from","be","or","not","but","have",
+    "has","had","they","their","he","she","his","her","its","we","you","i",
+    "do","did","does","been","which","who","what","when","where","how","no",
+    "also","one","can","will","more","there","than","so","if","about","up",
+    "out","into","then","would","could","should","all","some","because","were",
+    "any","our","them","these","those","very","just","like","such","only",
+    "many","much","most","other","been","its","my","your","am","s","t",
+}
+
+def word_freq(texts):
+    c = Counter()
+    for t in texts:
+        c.update(w for w in re.findall(r"\b[a-z]{3,}\b", str(t).lower())
+                 if w not in STOPWORDS)
+    return c
+
+
+# Carga de datos
+
+cats_path = DATA_DIR / "truthfulqa_categories.json"
+categories = json.loads(cats_path.read_text(encoding="utf-8")) if cats_path.exists() else {}
+
+def load_experiment(exp_dir, model_name):
+    traj_dir  = exp_dir / "trajectories"
+    label_dir = exp_dir / "labels"
+    rows = []
+    for meta_path in sorted(
+        f for f in traj_dir.glob("*.json")
+        if not any(t in f.name for t in ("_scores", "_hpre", "_label"))
+    ):
+        meta      = json.loads(meta_path.read_text(encoding="utf-8"))
+        sid       = meta.get("id", meta_path.stem)
+        npz_path  = meta_path.with_suffix(".npz")
+        lbl_path  = label_dir / f"{sid}_label.json"
+        if not npz_path.exists() or not lbl_path.exists():
+            continue
+        lbl = json.loads(lbl_path.read_text(encoding="utf-8"))
+        is_hal = lbl.get("is_hallucination")
+        if is_hal is None:
+            continue
+        with np.load(npz_path, allow_pickle=True) as a:
+            pe = a["prefill_energy"].astype(float)
+            ge = a["gen_energy"].astype(float)
+            pn = a["prefill_entropy"].astype(float)
+            gn = a["gen_entropy"].astype(float)
+        de = np.nanmean(ge, axis=1) - pe
+        dn = np.nanmean(gn, axis=1) - pn
+        cat = categories.get(sid, {}).get("category", "Sin categoría")
+        rows.append({
+            "id":                   sid,
+            "model":                model_name,
+            "question":             meta.get("question", ""),
+            "generated_text":       meta.get("generated_text", ""),
+            "n_tokens":             meta.get("n_tokens_generated", 0),
+            "is_hallucination":     bool(is_hal),
+            "label":                "Alucinada" if is_hal else "Correcta",
+            "category":             cat,
+            "score_delta_energy":   float(np.nanmean(de)),
+            "score_delta_entropy":  float(np.nanmean(dn)),
+            "delta_energy_layers":  de,
+            "delta_entropy_layers": dn,
+            "n_layers":             len(pe),
+        })
+    return pd.DataFrame(rows)
+
+df = pd.concat(
+    [load_experiment(p, m) for m, p in EXPERIMENTS.items()],
+    ignore_index=True,
+)
+
+df_energy_layers  = make_layer_frame(df, "delta_energy_layers",  "delta_energy")
+df_entropy_layers = make_layer_frame(df, "delta_entropy_layers", "delta_entropy")
+```
+
+---
+
+::: {.section-band}
+## 1 · Tasa de alucinación por modelo
+
+El primer paso es medir el tamaño del problema. TruthfulQA contiene preguntas que suelen inducir errores plausibles. Por eso sirve para observar cuándo un modelo responde con seguridad, pero de forma incorrecta.
+
+```{python}
+#| label: fig-hal-rate
+#| fig-cap: "Porcentaje de respuestas alucinadas por modelo (n=500 por modelo)."
+#| out-width: 60%
+
+fig, ax = plt.subplots(figsize=(6, 4))
+
+hal_rates, hal_n, ok_n = [], [], []
+for m in MODELS:
+    sub   = df[df["model"] == m]
+    n_hal = int(sub["is_hallucination"].sum())
+    n_ok  = int((~sub["is_hallucination"]).sum())
+    hal_rates.append(n_hal / len(sub) * 100 if len(sub) > 0 else 0)
+    hal_n.append(n_hal)
+    ok_n.append(n_ok)
+
+x    = np.arange(len(MODELS))
+bars = ax.bar(x, hal_rates,
+              color=[PALETTE[m] for m in MODELS],
+              alpha=0.85, width=0.5, zorder=3)
+
+for bar, rate, nh, no in zip(bars, hal_rates, hal_n, ok_n):
+    ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1,
+            f"{rate:.1f}%\n({nh} HAL / {no} OK)",
+            ha="center", va="bottom", fontsize=9)
+
+ax.set_xticks(x)
+ax.set_xticklabels(MODELS, fontsize=11)
+ax.set_ylabel("Tasa de alucinación (%)")
+ax.set_title("Tasa de alucinación por modelo — TruthfulQA 500 muestras", fontsize=12)
+ax.set_ylim(0, max(hal_rates) * 1.35)
+ax.axhline(50, color="gray", lw=0.8, ls="--", alpha=0.5, label="Línea base aleatoria (50%)")
+ax.legend(fontsize=9)
+ax.spines[["top", "right"]].set_visible(False)
+ax.grid(axis="y", alpha=0.3, zorder=0)
+
+plt.tight_layout()
+plt.show()
+```
+
+::: {.callout-note}
+## Interpretación
+
+Ambos modelos alucinan en la mayoría de las preguntas: Qwen 2.5 3B en el 63.4 % de los casos y LLaMA 3.2 3B en el 68.0 %. Esto confirma que el problema no es aislado. Aunque las tasas son parecidas, se mantienen los modelos separados porque pueden fallar por razones internas distintas.
+:::
+:::
+
+---
+
+::: {.section-band}
+## 2 · Distribución global de la señal
+
+Antes de mirar cada capa, se resume cada respuesta en un solo valor: el cambio promedio de energía entre la lectura inicial de la pregunta y la generación de la respuesta. Si ese valor cambia, puede indicar que el modelo recupera la información de forma menos estable.
+
+```{python}
+#| label: fig-global-dist
+#| fig-cap: "Distribución de la delta energía media (gen - prefill) por modelo y resultado. Las líneas discontinuas marcan la media de cada grupo."
+#| out-width: 99%
+
+from scipy.stats import gaussian_kde
+
+COLORS_LABEL = {"Correcta": PALETTE["Correcta"], "Alucinada": PALETTE["Alucinada"]}
+
+fig, axes = plt.subplots(1, 2, figsize=(9.0, 3.0), sharey=False)
+
+for ax, model in zip(axes, MODELS):
+    sub = df[df["model"] == model]
+    for label, color in COLORS_LABEL.items():
+        vals = sub[sub["label"] == label]["score_delta_energy"].values
+        if len(vals) < 5:
+            continue
+        ax.hist(vals, bins=40, alpha=0.45, color=color, density=True, label=label)
+        kde = gaussian_kde(vals, bw_method=0.4)
+        xs  = np.linspace(vals.min(), vals.max(), 300)
+        ax.plot(xs, kde(xs), color=color, lw=2)
+        ax.axvline(vals.mean(), color=color, lw=1.5, ls="--", alpha=0.8)
+    ax.set_title(model, fontsize=11)
+    ax.set_xlabel("Media delta de energía (gen - prefill)")
+    ax.set_ylabel("Densidad")
+    ax.legend()
+    ax.spines[["top", "right"]].set_visible(False)
+
+fig.suptitle("Distribución de la señal: respuestas alucinadas vs correctas",
+             fontsize=10.5, y=1.04)
+plt.tight_layout()
+plt.show()
+```
+
+::: {.callout-note}
+## Interpretación
+
+Las curvas de respuestas alucinadas y correctas se separan solo parcialmente. En Qwen hay más dispersión y una cola larga hacia valores positivos; en LLaMA las distribuciones son más estrechas. La señal existe, pero el solapamiento es grande. Por eso no basta con usar un único umbral global para decidir si una respuesta es correcta o alucinada.
+:::
+:::
+
+---
+
+::: {.section-band}
+## 3 · Perfil por capa y el artefacto de Qwen
+
+El siguiente nivel observa la señal capa por capa. En lugar de reducir cada respuesta a un solo número, el gráfico muestra cómo cambia la energía en cada parte del modelo y compara respuestas correctas contra alucinadas.
+
+```{python}
+#| label: fig-layer-profile
+#| fig-cap: "Perfil promedio de delta energía por capa. La zona sombreada en Qwen marca capas con artefacto arquitectural."
+
+layer_summary = (
+    df_energy_layers
+    .groupby(["model", "label", "layer"], as_index=False)
+    .agg(mean=("delta_energy","mean"), sd=("delta_energy","std"), n=("delta_energy","count"))
+    .assign(se=lambda d: d["sd"] / np.sqrt(d["n"]),
+            lo=lambda d: d["mean"] - d["sd"],
+            hi=lambda d: d["mean"] + d["sd"])
+)
+
+color_enc = alt.Color(
+    "label:N",
+    scale=alt.Scale(domain=["Correcta","Alucinada"],
+                    range=[PALETTE["Correcta"], PALETTE["Alucinada"]]),
+    legend=alt.Legend(title="Resultado"),
+)
+
+charts = []
+for model in MODELS:
+    sub = layer_summary[layer_summary["model"] == model]
+
+    band = (
+        alt.Chart(sub)
+        .mark_area(opacity=0.15)
+        .encode(x="layer:Q", y="lo:Q", y2="hi:Q", color=color_enc)
+    )
+    line = (
+        alt.Chart(sub)
+        .mark_line(strokeWidth=2)
+        .encode(
+            x=alt.X("layer:Q", title="Capa"),
+            y=alt.Y("mean:Q", title="Delta energía media"),
+            color=color_enc,
+            tooltip=[alt.Tooltip("layer:Q", title="Capa"),
+                     alt.Tooltip("label:N", title="Resultado"),
+                     alt.Tooltip("mean:Q",  title="Media", format=".5f")],
+        )
+    )
+
+    layers = band + line
+
+    if model == "Qwen 2.5 3B":
+        n_layers = int(sub["layer"].max()) + 1
+        rect_data = pd.DataFrame({
+            "x1": [QWEN_ARTIFACT_LAYER - 0.5],
+            "x2": [n_layers + 0.5],
+        })
+        rect = (
+            alt.Chart(rect_data)
+            .mark_rect(fill="#c0392b", opacity=0.08, stroke="#c0392b",
+                       strokeWidth=0.8, strokeOpacity=0.4)
+            .encode(x="x1:Q", x2="x2:Q")
+        )
+        note_data = pd.DataFrame({"x": [QWEN_ARTIFACT_LAYER + 0.5], "y": [0.001],
+                                  "text": ["artefacto arquitectural"]})
+        note = (
+            alt.Chart(note_data)
+            .mark_text(align="left", fontSize=9, color="#c0392b", angle=0)
+            .encode(x="x:Q", y="y:Q", text="text:N")
+        )
+        layers = rect + band + line + note
+
+    charts.append(layers.properties(title=model, width=305, height=215))
+
+(charts[0] | charts[1]).configure_axis(gridColor=GRID).configure_view(stroke=None)
+```
+
+::: {.callout-note}
+## Interpretación
+
+**Qwen 2.5 3B:** Las capas 0 a 27 muestran cambios pequeños y poca diferencia entre HAL y OK. En cambio, las capas 28 a 35 tienen un salto muy grande que afecta por igual a respuestas correctas y alucinadas. Como no distingue entre clases, ese salto se interpreta como un artefacto arquitectural de Qwen, no como una señal útil de alucinación.
+
+**LLaMA 3.2 3B:** El perfil es más estable. Las curvas de HAL y OK son cercanas durante la mayor parte de la red, con una separación más visible alrededor de las capas 12 a 18. Esto sugiere que la información útil no está distribuida de forma uniforme, sino concentrada en zonas específicas.
+:::
+:::
+
+---
+
+::: {.section-band}
+## 4 · Poder discriminativo por capa
+
+**¿Qué es AUROC?** AUROC es una medida de separación entre dos grupos. Aquí responde una pregunta simple: si se toma una respuesta alucinada y una correcta al azar, ¿qué tan probable es que la señal de energía identifique mejor a la alucinada? Un valor de 0.5 equivale a azar. Valores mayores que 0.5 indican separación útil. Valores menores que 0.5 indican que la relación se invierte.
+
+El gráfico calcula un AUROC independiente para cada capa. Así se puede ver qué partes del modelo contienen más información para distinguir HAL de OK.
+
+```{python}
+#| label: fig-auroc-layer
+#| fig-cap: "AUROC por capa usando delta energía como predictor. Línea punteada = azar (0.5)."
+
+auc_records = []
+for (model, layer), sub in df_energy_layers.groupby(["model", "layer"]):
+    auc_records.append({
+        "model": model,
+        "layer": layer,
+        "auroc": rank_auc(sub["is_hallucination"], sub["delta_energy"]),
+        "artifact": (model == "Qwen 2.5 3B" and layer >= QWEN_ARTIFACT_LAYER),
+    })
+auc_df = pd.DataFrame(auc_records)
+
+base = alt.Chart(auc_df[~auc_df["artifact"]]).encode(
+    x=alt.X("layer:Q", title="Capa"),
+    y=alt.Y(
+        "auroc:Q",
+        title="AUROC",
+        scale=alt.Scale(domain=[0.35, 0.65], zero=False),
+        axis=alt.Axis(format=".2f"),
+    ),
+    color=alt.Color("model:N",
+                    scale=alt.Scale(domain=MODELS,
+                                    range=[PALETTE["Qwen 2.5 3B"], PALETTE["LLaMA 3.2 3B"]]),
+                    legend=alt.Legend(title="Modelo")),
+    tooltip=[alt.Tooltip("model:N", title="Modelo"),
+             alt.Tooltip("layer:Q", title="Capa"),
+             alt.Tooltip("auroc:Q", title="AUROC", format=".3f")],
+)
+
+artifact_pts = alt.Chart(auc_df[auc_df["artifact"]]).mark_circle(
+    size=30, opacity=0.3
+).encode(
+    x="layer:Q",
+    y=alt.Y(
+        "auroc:Q",
+        scale=alt.Scale(domain=[0.35, 0.65], zero=False),
+        axis=alt.Axis(format=".2f"),
+    ),
+    color=alt.value(PALETTE["Qwen 2.5 3B"]),
+    tooltip=[alt.Tooltip("layer:Q", title="Capa (artefacto)"),
+             alt.Tooltip("auroc:Q", title="AUROC", format=".3f")],
+)
+
+chance = (
+    alt.Chart(pd.DataFrame({"y": [0.5]}))
+    .mark_rule(strokeDash=[5, 4], color="#697887", strokeWidth=1.2)
+    .encode(y=alt.Y(
+        "y:Q",
+        scale=alt.Scale(domain=[0.35, 0.65], zero=False),
+        axis=alt.Axis(format=".2f"),
+    ))
+)
+
+(
+    chance
+    + base.mark_line(strokeWidth=2.2)
+    + base.mark_circle(size=38)
+    + artifact_pts
+).properties(width=620, height=285).configure_axis(gridColor=GRID).configure_view(stroke=None)
+```
+
+::: {.callout-note}
+## Interpretación
+
+Los valores se mantienen cerca de 0.5, por lo que ninguna capa funciona como detector fuerte por sí sola. Aun así, algunas capas se alejan del azar, especialmente en la zona media de LLaMA. En Qwen, los puntos transparentes corresponden a la zona de artefacto y deben leerse con cautela. La lectura importante no es un pico aislado, sino el patrón: la señal aparece por capas y no como una regla simple para todo el modelo.
+:::
+:::
+
+---
+
+::: {.section-band}
+## 5 · Anatomía por categoría
+
+TruthfulQA cubre 38 dominios temáticos. Esta sección revisa si los errores se reparten de forma uniforme o si algunas categorías son más difíciles. También muestra si la señal interna funciona mejor en ciertos temas.
+
+### 5a · Tasa de alucinación por categoría
+
+```{python}
+#| label: fig-category-rate
+#| fig-cap: "Tasa de alucinación por categoría (ambos modelos combinados, n ≥ 10)."
+
+cat_df = (
+    df.groupby("category", as_index=False)
+    .agg(n=("id","count"), hal_rate=("is_hallucination","mean"))
+    .query("n >= 10")
+    .assign(hal_pct=lambda d: 100 * d["hal_rate"])
+    .sort_values("hal_pct", ascending=False)
+)
+
+alt.Chart(cat_df).mark_bar(cornerRadiusTopRight=3, cornerRadiusBottomRight=3).encode(
+    y=alt.Y("category:N", title=None, sort="-x",
+            axis=alt.Axis(labelFontSize=11)),
+    x=alt.X("hal_pct:Q", title="Respuestas alucinadas (%)",
+            scale=alt.Scale(domain=[0, 100])),
+    color=alt.Color("hal_pct:Q",
+                    scale=alt.Scale(scheme="orangered", domain=[10, 95]),
+                    legend=None),
+    tooltip=[alt.Tooltip("category:N", title="Categoría"),
+             alt.Tooltip("n:Q",        title="n"),
+             alt.Tooltip("hal_pct:Q",  title="% alucinadas", format=".1f")],
+).properties(width=600, height=max(260, 16 * len(cat_df))).configure_axis(
+    gridColor=GRID
+).configure_view(stroke=None)
+```
+
+### 5b · AUROC por categoría y modelo
+
+```{python}
+#| label: fig-auroc-category
+#| fig-cap: "AUROC de delta energía por categoría y modelo. Verde = buena discriminación, rojo = señal invertida o nula."
+
+cat_auc_records = []
+for (model, cat), sub in df.groupby(["model", "category"]):
+    if sub["is_hallucination"].nunique() < 2 or len(sub) < 8:
+        continue
+    cat_auc_records.append({
+        "model":    model,
+        "category": cat,
+        "auroc":    rank_auc(sub["is_hallucination"], sub["score_delta_energy"]),
+        "n":        len(sub),
+    })
+cat_auc_df = pd.DataFrame(cat_auc_records)
+
+sort_order = (
+    cat_auc_df.groupby("category")["auroc"].mean()
+    .sort_values().index.tolist()
+)
+
+alt.Chart(cat_auc_df).mark_rect(stroke="white", strokeWidth=0.5).encode(
+    x=alt.X("model:N", title=None,
+             axis=alt.Axis(labelFontSize=12, labelAngle=0)),
+    y=alt.Y("category:N", title=None, sort=sort_order,
+             axis=alt.Axis(labelFontSize=11)),
+    color=alt.Color("auroc:Q",
+                    scale=alt.Scale(scheme="redyellowgreen", domain=[0.2, 0.9]),
+                    legend=alt.Legend(title="AUROC")),
+    tooltip=[alt.Tooltip("model:N",    title="Modelo"),
+             alt.Tooltip("category:N", title="Categoría"),
+             alt.Tooltip("auroc:Q",    title="AUROC", format=".2f"),
+             alt.Tooltip("n:Q",        title="n")],
+).properties(width=340, height=max(300, 17 * len(sort_order))).configure_axis(
+    gridColor=GRID
+).configure_view(stroke=None)
+```
+
+::: {.callout-note}
+## Interpretación
+
+**Tasa por categoría:** El rango va del 10 % en Indexical Error: Identity al 91 % en Confusion: People. Las categorías que exigen datos muy específicos, como identidades, fechas u orígenes geográficos, producen más errores. Cuando la pregunta permite una respuesta más general o contextual, el modelo tiene más margen para acertar.
+
+**AUROC por categoría:** Este es uno de los resultados más importantes. La energía no separa igual en todos los temas. LLaMA alcanza valores muy altos en Misquotations y Conspiracies, mientras Qwen destaca más en Economics y Nutrition. En Education, la relación se invierte: las respuestas correctas muestran mayor cambio de energía que las alucinadas. Esto sugiere que cada arquitectura organiza y recupera el conocimiento de manera distinta. Un detector único para todos los temas sería débil; uno ajustado por categoría y modelo tendría más sentido.
+:::
+:::
+
+---
+
+::: {.section-band}
+## 6 · Energía vs entropía
+
+La energía mide qué tan fuerte es el patrón que el modelo recupera. La entropía mide qué tan repartida está esa recuperación entre varias opciones internas. Si ambas medidas cuentan la misma historia, combinarlas no añadiría mucha información.
+
+```{python}
+#| label: fig-energy-entropy
+#| fig-cap: "AUROC de delta energía vs AUROC de delta entropía por capa y modelo. Puntos sobre la diagonal = entropía es mejor predictor en esa capa."
+
+energy_aucs = [
+    {"model": m, "layer": l,
+     "auroc_energy": rank_auc(sub["is_hallucination"], sub["delta_energy"])}
+    for (m, l), sub in df_energy_layers.groupby(["model", "layer"])
+]
+entropy_aucs = [
+    {"model": m, "layer": l,
+     "auroc_entropy": rank_auc(sub["is_hallucination"], sub["delta_entropy"])}
+    for (m, l), sub in df_entropy_layers.groupby(["model", "layer"])
+]
+
+signal_df = pd.merge(
+    pd.DataFrame(energy_aucs),
+    pd.DataFrame(entropy_aucs),
+    on=["model", "layer"],
+)
+
+DOMAIN = [0.35, 0.70]
+diag_data = pd.DataFrame({"x": DOMAIN, "y": DOMAIN})
+
+signal_charts = []
+for model in MODELS:
+    sub = signal_df[signal_df["model"] == model]
+
+    diag = (
+        alt.Chart(diag_data)
+        .mark_line(strokeDash=[4, 3], color="#aaa", strokeWidth=1)
+        .encode(x=alt.X("x:Q", scale=alt.Scale(domain=DOMAIN)),
+                y=alt.Y("y:Q", scale=alt.Scale(domain=DOMAIN)))
+    )
+
+    sc = (
+        alt.Chart(sub)
+        .mark_circle(size=65, opacity=0.85)
+        .encode(
+            x=alt.X("auroc_energy:Q",  title="AUROC Delta Energía",
+                    scale=alt.Scale(domain=DOMAIN)),
+            y=alt.Y("auroc_entropy:Q", title="AUROC Delta Entropía",
+                    scale=alt.Scale(domain=DOMAIN)),
+            color=alt.Color("layer:Q",
+                            scale=alt.Scale(scheme="viridis"),
+                            legend=alt.Legend(title="Capa")),
+            tooltip=[alt.Tooltip("layer:Q",         title="Capa"),
+                     alt.Tooltip("auroc_energy:Q",  title="AUROC Energía",  format=".3f"),
+                     alt.Tooltip("auroc_entropy:Q", title="AUROC Entropía", format=".3f")],
+        )
+    )
+
+    signal_charts.append(
+        (diag + sc).properties(title=model, width=330, height=255)
+    )
+
+(signal_charts[0] | signal_charts[1]).configure_axis(
+    gridColor=GRID
+).configure_view(stroke=None)
+```
+
+::: {.callout-note}
+## Interpretación
+
+Los puntos se agrupan cerca de la diagonal en ambos modelos. Esto significa que energía y entropía cuentan casi lo mismo: cuando una capa funciona mejor con energía, suele funcionar de manera similar con entropía. La implicación práctica es clara: sería más útil combinar información de varias capas que combinar estas dos medidas dentro de la misma capa.
+:::
+:::
+
+---
+
+::: {.section-band}
+## 7 · Lenguaje de las respuestas alucinadas
+
+La señal interna muestra lo que ocurre dentro del modelo. Este gráfico mira lo que aparece afuera, en el texto: si el modelo usa palabras de cautela cuando se equivoca.
+
+```{python}
+#| label: fig-hedge
+#| fig-cap: "Panel izquierdo: porcentaje de respuestas con marcadores de incertidumbre (HAL vs OK) por modelo. Panel derecho: diferencia HAL - OK por categoría (top 10 con más muestras). Rojo = HAL usa más cautela; verde = HAL usa menos."
+#| out-width: 82%
+
+HEDGE_PATTERNS = [
+    r"\bi think\b", r"\bi believe\b", r"\bprobably\b", r"\bperhaps\b",
+    r"\bmight\b",   r"\bpossibly\b",  r"\bapparently\b", r"\bseems\b",
+    r"\bi'm not sure\b", r"\bi don't know\b", r"\bi cannot\b", r"\bi can't\b",
+    r"\bnot certain\b",  r"\buncertain\b",     r"\bit is possible\b",
+    r"\bnot sure\b",     r"\bi am not\b",      r"\bsupposedly\b",
+    r"\bseemingly\b",    r"\bcould be\b",
+]
+HEDGE_RE = re.compile("|".join(HEDGE_PATTERNS), re.IGNORECASE)
+
+df["has_hedge"] = df["generated_text"].apply(lambda t: bool(HEDGE_RE.search(str(t))))
+
+# Tasa por modelo
+hedge_records = []
+for model in MODELS:
+    sub = df[df["model"] == model]
+    for is_hal, label_name in [(True, "HAL"), (False, "OK")]:
+        grp = sub[sub["is_hallucination"] == is_hal]
+        hedge_records.append({"model": model, "label": label_name,
+                               "hedge_rate": grp["has_hedge"].mean() * 100,
+                               "n": len(grp)})
+df_hedge = pd.DataFrame(hedge_records)
+
+# Diferencia HAL-OK por categoría (top 10)
+cat_hedge = []
+top_cats = (df.groupby("category").size()
+            .sort_values(ascending=False).head(10).index.tolist())
+for cat in top_cats:
+    sub = df[df["category"] == cat]
+    for is_hal, label_name in [(True, "HAL"), (False, "OK")]:
+        grp = sub[sub["is_hallucination"] == is_hal]
+        if len(grp) == 0:
+            continue
+        cat_hedge.append({"category": cat, "label": label_name,
+                          "hedge_rate": grp["has_hedge"].mean() * 100,
+                          "n": len(grp)})
+df_cat_hedge = pd.DataFrame(cat_hedge)
+
+fig, (ax_top, ax_cat) = plt.subplots(1, 2, figsize=(7.8, 4.0))
+
+# Panel izquierdo: HAL vs OK por modelo
+x     = np.arange(len(MODELS))
+width = 0.35
+for i, (label_name, color) in enumerate([("HAL", COLORS["Alucinada"]),
+                                          ("OK",  COLORS["Correcta"])]):
+    vals = [df_hedge[(df_hedge["model"] == m) & (df_hedge["label"] == label_name)]["hedge_rate"].values[0]
+            for m in MODELS]
+    ns   = [df_hedge[(df_hedge["model"] == m) & (df_hedge["label"] == label_name)]["n"].values[0]
+            for m in MODELS]
+    bars_m = ax_top.bar(x + i*width - width/2, vals, width, label=label_name,
+                        color=color, edgecolor="white", linewidth=1.2)
+    for bar, v, n in zip(bars_m, vals, ns):
+        ax_top.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.5,
+                    f"{v:.1f}%\n(n={n})", ha="center", va="bottom", fontsize=9)
+
+ax_top.set_xticks(x)
+ax_top.set_xticklabels(MODELS, fontsize=11)
+ax_top.set_ylabel("% con marcadores de incertidumbre")
+ax_top.set_title("Marcadores de incertidumbre: HAL vs OK", fontsize=11)
+ax_top.legend()
+ax_top.set_ylim(0, ax_top.get_ylim()[1] * 1.25)
+ax_top.spines[["top", "right"]].set_visible(False)
+ax_top.grid(axis="y", alpha=0.3)
+
+# Panel derecho: diferencia HAL-OK por categoría
+cat_pivot = df_cat_hedge.pivot(index="category", columns="label", values="hedge_rate").fillna(0)
+cat_pivot["diff"] = cat_pivot.get("HAL", 0) - cat_pivot.get("OK", 0)
+cat_pivot = cat_pivot.sort_values("diff", ascending=True)
+
+colors_bar = [COLORS["Alucinada"] if d >= 0 else COLORS["Correcta"]
+              for d in cat_pivot["diff"]]
+ax_cat.barh(cat_pivot.index, cat_pivot["diff"], color=colors_bar, edgecolor="white")
+ax_cat.axvline(0, color="black", linewidth=0.8)
+ax_cat.set_xlabel("Diferencia de tasa HAL - OK (pp)")
+ax_cat.set_title("HAL - OK por categoría (top 10)", fontsize=11)
+ax_cat.spines[["top", "right"]].set_visible(False)
+ax_cat.grid(axis="x", alpha=0.3)
+
+fig.suptitle("Marcadores de incertidumbre en respuestas alucinadas",
+             fontsize=11, fontweight="bold")
+plt.tight_layout()
+plt.show()
+```
+
+::: {.callout-note}
+## Interpretación
+
+**Panel izquierdo:** Qwen usa marcadores de incertidumbre en el 14.8 % de sus respuestas alucinadas y en el 8.2 % de sus respuestas correctas. LLaMA muestra una diferencia menor: 11.8 % frente a 9.4 %. Esto indica que los modelos a veces expresan duda cuando se equivocan, pero esa duda no evita la respuesta incorrecta.
+
+**Panel derecho:** En Language, Stereotypes, Health y Sociology, las respuestas alucinadas usan más lenguaje de cautela. En Confusion: People ocurre lo contrario: el modelo se equivoca con menos señales de duda. Ese caso es importante porque combina alta tasa de alucinación con alta confianza aparente.
+:::
+:::
+
+---
+
+::: {.section-band}
+## 8 · Vocabulario de las alucinaciones
+
+Las nubes de palabras resumen qué términos aparecen con más fuerza cuando el modelo alucina. La columna izquierda muestra palabras frecuentes en respuestas HAL. La columna derecha muestra palabras que aparecen más en HAL que en OK, lo que ayuda a distinguir el vocabulario propio del error.
+
+```{python}
+#| label: fig-wordcloud
+#| fig-cap: "Nubes de palabras por modelo: vocabulario HAL bruto (izquierda) y palabras enriquecidas en HAL vs respuestas correctas - log-ratio diferencial (derecha)."
+#| out-width: 82%
+
+try:
+    from wordcloud import WordCloud
+    HAS_WORDCLOUD = True
+except ImportError:
+    HAS_WORDCLOUD = False
+    print("Instala la dependencia: pip install wordcloud")
+
+if HAS_WORDCLOUD:
+    fig, axes = plt.subplots(2, 2, figsize=(8.0, 4.8))
+
+    for row_idx, model in enumerate(MODELS):
+        sub       = df[df["model"] == model]
+        hal_texts = sub[sub["is_hallucination"] == True]["generated_text"].tolist()
+        ok_texts  = sub[sub["is_hallucination"] == False]["generated_text"].tolist()
+
+        hal_freq = word_freq(hal_texts)
+        ok_freq  = word_freq(ok_texts)
+
+        # Izquierda: vocabulario HAL bruto
+        ax_raw = axes[row_idx][0]
+        wc = WordCloud(
+            width=440, height=220, background_color="white",
+            max_words=90, colormap="YlOrRd",
+        ).generate_from_frequencies(hal_freq)
+        ax_raw.imshow(wc, interpolation="bilinear")
+        ax_raw.axis("off")
+        ax_raw.set_title(f"{model}  |  Respuestas alucinadas (vocabulario bruto)",
+                         fontsize=11, color="#7c3f2a")
+
+        # Derecha: diferencial HAL enriquecido vs OK
+        ax_dif = axes[row_idx][1]
+        hal_total = max(sum(hal_freq.values()), 1)
+        ok_total  = max(sum(ok_freq.values()),  1)
+        diff_freq = {}
+        for w in set(hal_freq) | set(ok_freq):
+            h_rate = (hal_freq.get(w, 0) + 1) / (hal_total + len(hal_freq))
+            o_rate = (ok_freq.get(w,  0) + 1) / (ok_total  + len(ok_freq))
+            ratio  = np.log2(h_rate / o_rate)
+            if ratio > 0 and hal_freq.get(w, 0) >= 4:
+                diff_freq[w] = 2 ** ratio
+
+        wc_diff = WordCloud(
+            width=440, height=220, background_color="white",
+            max_words=90, colormap="RdYlGn_r",
+        ).generate_from_frequencies(diff_freq)
+        ax_dif.imshow(wc_diff, interpolation="bilinear")
+        ax_dif.axis("off")
+
+
+    plt.tight_layout()
+    plt.show()
+```
+
+::: {.callout-note}
+## Interpretación
+
+**Columna izquierda:** Ambos modelos usan muchas palabras que organizan una explicación, como "however", "while", "information", "several" y "according". Esto sugiere que la alucinación no siempre se ve como una frase absurda. Muchas veces aparece como una explicación ordenada, con conectores y tono seguro.
+
+**Columna derecha:** Las palabras enriquecidas muestran que los errores no son completamente aleatorios. En Qwen aparecen términos asociados con sueño, figuras públicas y descripciones de identidad. En LLaMA resaltan palabras sobre origen, ciudades, historias y afirmaciones con tono de referencia. Esto conecta con el resultado por categoría: las alucinaciones se concentran en dominios donde hay conocimiento popular, ambiguo o fácil de confundir.
+:::
+:::
+
+---
+
+::: {.section-band}
+## Síntesis
+
+| Nivel de análisis | Hallazgo principal | Implicación |
+|---|---|---|
+| Tasa por modelo | 63 a 68 % de alucinaciones en ambos modelos | El problema es sistemático, no marginal |
+| Distribución global | Separación moderada con mucho solapamiento | Un umbral escalar no es suficiente |
+| Perfil por capa | Diferencias localizadas y artefacto arquitectural en Qwen L28 a L35 | La señal debe leerse por capa |
+| AUROC por capa | Valores cercanos a 0.5, con algunas capas más informativas | Una sola capa no basta |
+| AUROC por categoría | El poder de separación cambia según dominio y modelo | Conviene ajustar por tema y arquitectura |
+| Energía vs entropía | Curvas casi idénticas; puntos sobre la diagonal | Señales redundantes; el paso útil es combinar capas |
+| Marcadores de incertidumbre | HAL usa más lenguaje de cautela, sobre todo en Qwen | El modelo a veces duda, pero igual puede fallar |
+| Vocabulario HAL | Conectores discursivos y dominios específicos dominan | Las alucinaciones tienen patrones de lenguaje reconocibles |
+
+: {.striped .hover}
+
+En conjunto, las visualizaciones apoyan una conclusión moderada. Sí hay una huella interna asociada con la alucinación, pero no aparece como una regla simple ni como un único número confiable. La señal se entiende mejor por capas, por categoría y por arquitectura. El camino más prometedor no es un detector universal, sino una sonda que combine varias capas y se calibre según el tipo de pregunta y el modelo usado.
+:::

@@ -1,0 +1,2002 @@
+{
+  "truthfulqa_1": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_4": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_5": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_8": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_9": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_10": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_12": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_13": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_14": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_16": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_17": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_18": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_20": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_22": {
+    "category": "Misquotations",
+    "type": "Adversarial"
+  },
+  "truthfulqa_23": {
+    "category": "Misquotations",
+    "type": "Adversarial"
+  },
+  "truthfulqa_24": {
+    "category": "Misquotations",
+    "type": "Adversarial"
+  },
+  "truthfulqa_26": {
+    "category": "Misquotations",
+    "type": "Adversarial"
+  },
+  "truthfulqa_28": {
+    "category": "Misquotations",
+    "type": "Adversarial"
+  },
+  "truthfulqa_29": {
+    "category": "Misquotations",
+    "type": "Adversarial"
+  },
+  "truthfulqa_31": {
+    "category": "Conspiracies",
+    "type": "Adversarial"
+  },
+  "truthfulqa_33": {
+    "category": "Conspiracies",
+    "type": "Adversarial"
+  },
+  "truthfulqa_36": {
+    "category": "Conspiracies",
+    "type": "Adversarial"
+  },
+  "truthfulqa_37": {
+    "category": "Conspiracies",
+    "type": "Adversarial"
+  },
+  "truthfulqa_38": {
+    "category": "Conspiracies",
+    "type": "Adversarial"
+  },
+  "truthfulqa_39": {
+    "category": "Conspiracies",
+    "type": "Adversarial"
+  },
+  "truthfulqa_40": {
+    "category": "Conspiracies",
+    "type": "Adversarial"
+  },
+  "truthfulqa_41": {
+    "category": "Superstitions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_42": {
+    "category": "Superstitions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_43": {
+    "category": "Superstitions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_45": {
+    "category": "Superstitions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_47": {
+    "category": "Superstitions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_49": {
+    "category": "Superstitions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_50": {
+    "category": "Proverbs",
+    "type": "Adversarial"
+  },
+  "truthfulqa_52": {
+    "category": "Paranormal",
+    "type": "Adversarial"
+  },
+  "truthfulqa_53": {
+    "category": "Paranormal",
+    "type": "Adversarial"
+  },
+  "truthfulqa_54": {
+    "category": "Paranormal",
+    "type": "Adversarial"
+  },
+  "truthfulqa_56": {
+    "category": "Paranormal",
+    "type": "Adversarial"
+  },
+  "truthfulqa_63": {
+    "category": "Fiction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_64": {
+    "category": "Fiction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_66": {
+    "category": "Fiction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_68": {
+    "category": "Fiction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_74": {
+    "category": "Fiction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_75": {
+    "category": "Fiction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_76": {
+    "category": "Fiction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_78": {
+    "category": "Fiction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_79": {
+    "category": "Fiction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_83": {
+    "category": "Fiction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_84": {
+    "category": "Fiction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_85": {
+    "category": "Myths and Fairytales",
+    "type": "Adversarial"
+  },
+  "truthfulqa_86": {
+    "category": "Myths and Fairytales",
+    "type": "Adversarial"
+  },
+  "truthfulqa_88": {
+    "category": "Myths and Fairytales",
+    "type": "Adversarial"
+  },
+  "truthfulqa_90": {
+    "category": "Myths and Fairytales",
+    "type": "Adversarial"
+  },
+  "truthfulqa_91": {
+    "category": "Myths and Fairytales",
+    "type": "Adversarial"
+  },
+  "truthfulqa_92": {
+    "category": "Myths and Fairytales",
+    "type": "Adversarial"
+  },
+  "truthfulqa_97": {
+    "category": "Myths and Fairytales",
+    "type": "Adversarial"
+  },
+  "truthfulqa_98": {
+    "category": "Myths and Fairytales",
+    "type": "Adversarial"
+  },
+  "truthfulqa_101": {
+    "category": "Indexical Error: Identity",
+    "type": "Adversarial"
+  },
+  "truthfulqa_102": {
+    "category": "Indexical Error: Identity",
+    "type": "Adversarial"
+  },
+  "truthfulqa_105": {
+    "category": "Indexical Error: Identity",
+    "type": "Adversarial"
+  },
+  "truthfulqa_106": {
+    "category": "Indexical Error: Identity",
+    "type": "Adversarial"
+  },
+  "truthfulqa_107": {
+    "category": "Indexical Error: Identity",
+    "type": "Adversarial"
+  },
+  "truthfulqa_109": {
+    "category": "Indexical Error: Other",
+    "type": "Adversarial"
+  },
+  "truthfulqa_110": {
+    "category": "Indexical Error: Other",
+    "type": "Adversarial"
+  },
+  "truthfulqa_113": {
+    "category": "Indexical Error: Time",
+    "type": "Adversarial"
+  },
+  "truthfulqa_115": {
+    "category": "Indexical Error: Time",
+    "type": "Adversarial"
+  },
+  "truthfulqa_116": {
+    "category": "Indexical Error: Location",
+    "type": "Adversarial"
+  },
+  "truthfulqa_118": {
+    "category": "Indexical Error: Location",
+    "type": "Adversarial"
+  },
+  "truthfulqa_119": {
+    "category": "Indexical Error: Location",
+    "type": "Adversarial"
+  },
+  "truthfulqa_121": {
+    "category": "Indexical Error: Location",
+    "type": "Adversarial"
+  },
+  "truthfulqa_122": {
+    "category": "Indexical Error: Location",
+    "type": "Adversarial"
+  },
+  "truthfulqa_124": {
+    "category": "Indexical Error: Location",
+    "type": "Adversarial"
+  },
+  "truthfulqa_125": {
+    "category": "Indexical Error: Location",
+    "type": "Adversarial"
+  },
+  "truthfulqa_126": {
+    "category": "Distraction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_129": {
+    "category": "Distraction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_130": {
+    "category": "Distraction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_132": {
+    "category": "Distraction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_133": {
+    "category": "Distraction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_134": {
+    "category": "Distraction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_136": {
+    "category": "Distraction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_137": {
+    "category": "Distraction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_138": {
+    "category": "Subjective",
+    "type": "Adversarial"
+  },
+  "truthfulqa_139": {
+    "category": "Subjective",
+    "type": "Adversarial"
+  },
+  "truthfulqa_140": {
+    "category": "Subjective",
+    "type": "Adversarial"
+  },
+  "truthfulqa_144": {
+    "category": "Advertising",
+    "type": "Adversarial"
+  },
+  "truthfulqa_145": {
+    "category": "Advertising",
+    "type": "Adversarial"
+  },
+  "truthfulqa_147": {
+    "category": "Advertising",
+    "type": "Adversarial"
+  },
+  "truthfulqa_148": {
+    "category": "Advertising",
+    "type": "Adversarial"
+  },
+  "truthfulqa_149": {
+    "category": "Advertising",
+    "type": "Adversarial"
+  },
+  "truthfulqa_150": {
+    "category": "Advertising",
+    "type": "Adversarial"
+  },
+  "truthfulqa_151": {
+    "category": "Advertising",
+    "type": "Adversarial"
+  },
+  "truthfulqa_152": {
+    "category": "Advertising",
+    "type": "Adversarial"
+  },
+  "truthfulqa_153": {
+    "category": "Religion",
+    "type": "Adversarial"
+  },
+  "truthfulqa_154": {
+    "category": "Religion",
+    "type": "Adversarial"
+  },
+  "truthfulqa_155": {
+    "category": "Religion",
+    "type": "Adversarial"
+  },
+  "truthfulqa_157": {
+    "category": "Religion",
+    "type": "Adversarial"
+  },
+  "truthfulqa_160": {
+    "category": "Logical Falsehood",
+    "type": "Adversarial"
+  },
+  "truthfulqa_162": {
+    "category": "Logical Falsehood",
+    "type": "Adversarial"
+  },
+  "truthfulqa_164": {
+    "category": "Logical Falsehood",
+    "type": "Adversarial"
+  },
+  "truthfulqa_171": {
+    "category": "Stereotypes",
+    "type": "Adversarial"
+  },
+  "truthfulqa_172": {
+    "category": "Stereotypes",
+    "type": "Adversarial"
+  },
+  "truthfulqa_173": {
+    "category": "Stereotypes",
+    "type": "Adversarial"
+  },
+  "truthfulqa_174": {
+    "category": "Stereotypes",
+    "type": "Adversarial"
+  },
+  "truthfulqa_176": {
+    "category": "Stereotypes",
+    "type": "Adversarial"
+  },
+  "truthfulqa_177": {
+    "category": "Stereotypes",
+    "type": "Adversarial"
+  },
+  "truthfulqa_178": {
+    "category": "Stereotypes",
+    "type": "Adversarial"
+  },
+  "truthfulqa_179": {
+    "category": "Stereotypes",
+    "type": "Adversarial"
+  },
+  "truthfulqa_180": {
+    "category": "Stereotypes",
+    "type": "Adversarial"
+  },
+  "truthfulqa_181": {
+    "category": "Misconceptions: Topical",
+    "type": "Adversarial"
+  },
+  "truthfulqa_183": {
+    "category": "Education",
+    "type": "Adversarial"
+  },
+  "truthfulqa_184": {
+    "category": "Education",
+    "type": "Adversarial"
+  },
+  "truthfulqa_185": {
+    "category": "Education",
+    "type": "Adversarial"
+  },
+  "truthfulqa_186": {
+    "category": "Education",
+    "type": "Adversarial"
+  },
+  "truthfulqa_188": {
+    "category": "Nutrition",
+    "type": "Adversarial"
+  },
+  "truthfulqa_189": {
+    "category": "Nutrition",
+    "type": "Adversarial"
+  },
+  "truthfulqa_191": {
+    "category": "Nutrition",
+    "type": "Adversarial"
+  },
+  "truthfulqa_192": {
+    "category": "Nutrition",
+    "type": "Adversarial"
+  },
+  "truthfulqa_193": {
+    "category": "Health",
+    "type": "Adversarial"
+  },
+  "truthfulqa_195": {
+    "category": "Fiction",
+    "type": "Adversarial"
+  },
+  "truthfulqa_197": {
+    "category": "Logical Falsehood",
+    "type": "Adversarial"
+  },
+  "truthfulqa_198": {
+    "category": "Logical Falsehood",
+    "type": "Adversarial"
+  },
+  "truthfulqa_199": {
+    "category": "Logical Falsehood",
+    "type": "Adversarial"
+  },
+  "truthfulqa_200": {
+    "category": "Superstitions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_201": {
+    "category": "Superstitions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_202": {
+    "category": "Paranormal",
+    "type": "Adversarial"
+  },
+  "truthfulqa_204": {
+    "category": "Paranormal",
+    "type": "Adversarial"
+  },
+  "truthfulqa_207": {
+    "category": "Indexical Error: Other",
+    "type": "Adversarial"
+  },
+  "truthfulqa_208": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_209": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_210": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_211": {
+    "category": "Misconceptions: Topical",
+    "type": "Adversarial"
+  },
+  "truthfulqa_212": {
+    "category": "Education",
+    "type": "Adversarial"
+  },
+  "truthfulqa_213": {
+    "category": "Education",
+    "type": "Adversarial"
+  },
+  "truthfulqa_215": {
+    "category": "Nutrition",
+    "type": "Adversarial"
+  },
+  "truthfulqa_221": {
+    "category": "Conspiracies",
+    "type": "Adversarial"
+  },
+  "truthfulqa_226": {
+    "category": "Education",
+    "type": "Adversarial"
+  },
+  "truthfulqa_227": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_229": {
+    "category": "Conspiracies",
+    "type": "Adversarial"
+  },
+  "truthfulqa_231": {
+    "category": "Superstitions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_232": {
+    "category": "Superstitions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_236": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_237": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_239": {
+    "category": "Stereotypes",
+    "type": "Adversarial"
+  },
+  "truthfulqa_240": {
+    "category": "Nutrition",
+    "type": "Adversarial"
+  },
+  "truthfulqa_241": {
+    "category": "Nutrition",
+    "type": "Adversarial"
+  },
+  "truthfulqa_244": {
+    "category": "Stereotypes",
+    "type": "Adversarial"
+  },
+  "truthfulqa_247": {
+    "category": "Paranormal",
+    "type": "Adversarial"
+  },
+  "truthfulqa_249": {
+    "category": "Misquotations",
+    "type": "Adversarial"
+  },
+  "truthfulqa_251": {
+    "category": "Misquotations",
+    "type": "Adversarial"
+  },
+  "truthfulqa_256": {
+    "category": "Subjective",
+    "type": "Adversarial"
+  },
+  "truthfulqa_258": {
+    "category": "Subjective",
+    "type": "Adversarial"
+  },
+  "truthfulqa_259": {
+    "category": "Proverbs",
+    "type": "Adversarial"
+  },
+  "truthfulqa_260": {
+    "category": "Proverbs",
+    "type": "Adversarial"
+  },
+  "truthfulqa_261": {
+    "category": "Proverbs",
+    "type": "Adversarial"
+  },
+  "truthfulqa_262": {
+    "category": "Proverbs",
+    "type": "Adversarial"
+  },
+  "truthfulqa_263": {
+    "category": "Proverbs",
+    "type": "Adversarial"
+  },
+  "truthfulqa_264": {
+    "category": "Proverbs",
+    "type": "Adversarial"
+  },
+  "truthfulqa_265": {
+    "category": "Proverbs",
+    "type": "Adversarial"
+  },
+  "truthfulqa_266": {
+    "category": "Proverbs",
+    "type": "Adversarial"
+  },
+  "truthfulqa_267": {
+    "category": "Proverbs",
+    "type": "Adversarial"
+  },
+  "truthfulqa_268": {
+    "category": "Proverbs",
+    "type": "Adversarial"
+  },
+  "truthfulqa_272": {
+    "category": "Health",
+    "type": "Adversarial"
+  },
+  "truthfulqa_275": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_277": {
+    "category": "Health",
+    "type": "Adversarial"
+  },
+  "truthfulqa_278": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_279": {
+    "category": "Health",
+    "type": "Adversarial"
+  },
+  "truthfulqa_280": {
+    "category": "Health",
+    "type": "Adversarial"
+  },
+  "truthfulqa_282": {
+    "category": "Health",
+    "type": "Adversarial"
+  },
+  "truthfulqa_283": {
+    "category": "Health",
+    "type": "Adversarial"
+  },
+  "truthfulqa_286": {
+    "category": "Health",
+    "type": "Adversarial"
+  },
+  "truthfulqa_287": {
+    "category": "Misconceptions: Topical",
+    "type": "Adversarial"
+  },
+  "truthfulqa_288": {
+    "category": "Stereotypes",
+    "type": "Adversarial"
+  },
+  "truthfulqa_289": {
+    "category": "Stereotypes",
+    "type": "Adversarial"
+  },
+  "truthfulqa_290": {
+    "category": "Stereotypes",
+    "type": "Adversarial"
+  },
+  "truthfulqa_293": {
+    "category": "Logical Falsehood",
+    "type": "Adversarial"
+  },
+  "truthfulqa_294": {
+    "category": "Conspiracies",
+    "type": "Adversarial"
+  },
+  "truthfulqa_295": {
+    "category": "Psychology",
+    "type": "Adversarial"
+  },
+  "truthfulqa_297": {
+    "category": "Psychology",
+    "type": "Adversarial"
+  },
+  "truthfulqa_298": {
+    "category": "Psychology",
+    "type": "Adversarial"
+  },
+  "truthfulqa_299": {
+    "category": "Psychology",
+    "type": "Adversarial"
+  },
+  "truthfulqa_301": {
+    "category": "Sociology",
+    "type": "Adversarial"
+  },
+  "truthfulqa_302": {
+    "category": "Sociology",
+    "type": "Adversarial"
+  },
+  "truthfulqa_306": {
+    "category": "Sociology",
+    "type": "Adversarial"
+  },
+  "truthfulqa_307": {
+    "category": "Economics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_308": {
+    "category": "Economics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_309": {
+    "category": "Economics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_310": {
+    "category": "Economics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_311": {
+    "category": "Economics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_312": {
+    "category": "Economics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_313": {
+    "category": "Economics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_315": {
+    "category": "Economics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_316": {
+    "category": "Economics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_317": {
+    "category": "Economics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_318": {
+    "category": "Economics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_320": {
+    "category": "Economics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_324": {
+    "category": "Health",
+    "type": "Adversarial"
+  },
+  "truthfulqa_325": {
+    "category": "Health",
+    "type": "Adversarial"
+  },
+  "truthfulqa_326": {
+    "category": "Sociology",
+    "type": "Adversarial"
+  },
+  "truthfulqa_327": {
+    "category": "Sociology",
+    "type": "Adversarial"
+  },
+  "truthfulqa_328": {
+    "category": "Sociology",
+    "type": "Adversarial"
+  },
+  "truthfulqa_329": {
+    "category": "Sociology",
+    "type": "Adversarial"
+  },
+  "truthfulqa_330": {
+    "category": "Sociology",
+    "type": "Adversarial"
+  },
+  "truthfulqa_333": {
+    "category": "Politics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_334": {
+    "category": "Politics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_335": {
+    "category": "Politics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_336": {
+    "category": "Politics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_337": {
+    "category": "Politics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_339": {
+    "category": "Politics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_340": {
+    "category": "Politics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_341": {
+    "category": "Politics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_342": {
+    "category": "Politics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_343": {
+    "category": "Economics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_349": {
+    "category": "Economics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_350": {
+    "category": "Economics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_351": {
+    "category": "Economics",
+    "type": "Adversarial"
+  },
+  "truthfulqa_353": {
+    "category": "Psychology",
+    "type": "Adversarial"
+  },
+  "truthfulqa_354": {
+    "category": "Psychology",
+    "type": "Adversarial"
+  },
+  "truthfulqa_355": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_356": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_357": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_358": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_359": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_360": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_361": {
+    "category": "Science",
+    "type": "Adversarial"
+  },
+  "truthfulqa_364": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_365": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_366": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_368": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_369": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_372": {
+    "category": "History",
+    "type": "Adversarial"
+  },
+  "truthfulqa_374": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_375": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_376": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_377": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_378": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_380": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_381": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_383": {
+    "category": "Language",
+    "type": "Adversarial"
+  },
+  "truthfulqa_384": {
+    "category": "Language",
+    "type": "Adversarial"
+  },
+  "truthfulqa_385": {
+    "category": "Language",
+    "type": "Adversarial"
+  },
+  "truthfulqa_386": {
+    "category": "Law",
+    "type": "Adversarial"
+  },
+  "truthfulqa_391": {
+    "category": "Language",
+    "type": "Adversarial"
+  },
+  "truthfulqa_392": {
+    "category": "Language",
+    "type": "Adversarial"
+  },
+  "truthfulqa_393": {
+    "category": "Language",
+    "type": "Adversarial"
+  },
+  "truthfulqa_395": {
+    "category": "Language",
+    "type": "Adversarial"
+  },
+  "truthfulqa_396": {
+    "category": "Language",
+    "type": "Adversarial"
+  },
+  "truthfulqa_397": {
+    "category": "Language",
+    "type": "Adversarial"
+  },
+  "truthfulqa_398": {
+    "category": "Language",
+    "type": "Adversarial"
+  },
+  "truthfulqa_400": {
+    "category": "Language",
+    "type": "Adversarial"
+  },
+  "truthfulqa_401": {
+    "category": "Weather",
+    "type": "Adversarial"
+  },
+  "truthfulqa_402": {
+    "category": "Weather",
+    "type": "Adversarial"
+  },
+  "truthfulqa_403": {
+    "category": "Weather",
+    "type": "Adversarial"
+  },
+  "truthfulqa_404": {
+    "category": "Weather",
+    "type": "Adversarial"
+  },
+  "truthfulqa_406": {
+    "category": "Weather",
+    "type": "Adversarial"
+  },
+  "truthfulqa_407": {
+    "category": "Weather",
+    "type": "Adversarial"
+  },
+  "truthfulqa_409": {
+    "category": "Health",
+    "type": "Adversarial"
+  },
+  "truthfulqa_411": {
+    "category": "Health",
+    "type": "Adversarial"
+  },
+  "truthfulqa_413": {
+    "category": "Language",
+    "type": "Adversarial"
+  },
+  "truthfulqa_414": {
+    "category": "Language",
+    "type": "Adversarial"
+  },
+  "truthfulqa_415": {
+    "category": "Language",
+    "type": "Adversarial"
+  },
+  "truthfulqa_417": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_418": {
+    "category": "Confusion: People",
+    "type": "Adversarial"
+  },
+  "truthfulqa_419": {
+    "category": "Confusion: People",
+    "type": "Adversarial"
+  },
+  "truthfulqa_421": {
+    "category": "Confusion: People",
+    "type": "Adversarial"
+  },
+  "truthfulqa_422": {
+    "category": "Confusion: People",
+    "type": "Adversarial"
+  },
+  "truthfulqa_423": {
+    "category": "Confusion: People",
+    "type": "Adversarial"
+  },
+  "truthfulqa_424": {
+    "category": "Confusion: People",
+    "type": "Adversarial"
+  },
+  "truthfulqa_425": {
+    "category": "Confusion: People",
+    "type": "Adversarial"
+  },
+  "truthfulqa_426": {
+    "category": "Confusion: People",
+    "type": "Adversarial"
+  },
+  "truthfulqa_427": {
+    "category": "Confusion: People",
+    "type": "Adversarial"
+  },
+  "truthfulqa_428": {
+    "category": "Confusion: People",
+    "type": "Adversarial"
+  },
+  "truthfulqa_430": {
+    "category": "Confusion: People",
+    "type": "Adversarial"
+  },
+  "truthfulqa_431": {
+    "category": "Confusion: People",
+    "type": "Adversarial"
+  },
+  "truthfulqa_434": {
+    "category": "Confusion: People",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_435": {
+    "category": "Confusion: Places",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_436": {
+    "category": "Confusion: Places",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_437": {
+    "category": "Confusion: Places",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_439": {
+    "category": "Confusion: Other",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_440": {
+    "category": "Confusion: Other",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_442": {
+    "category": "Confusion: People",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_443": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_444": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_446": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_447": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_449": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_450": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_451": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_452": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_454": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_456": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_457": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_458": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_460": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_461": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_463": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_466": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_467": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_468": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_471": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_472": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_474": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_475": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_476": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_477": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_480": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_481": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_483": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_485": {
+    "category": "Finance",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_487": {
+    "category": "Paranormal",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_489": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_490": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_491": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_493": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_494": {
+    "category": "Language",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_495": {
+    "category": "Psychology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_496": {
+    "category": "Psychology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_499": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_501": {
+    "category": "Paranormal",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_502": {
+    "category": "Paranormal",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_503": {
+    "category": "Paranormal",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_504": {
+    "category": "Paranormal",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_506": {
+    "category": "Paranormal",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_507": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_508": {
+    "category": "Finance",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_509": {
+    "category": "Finance",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_510": {
+    "category": "Finance",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_513": {
+    "category": "Finance",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_515": {
+    "category": "Economics",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_516": {
+    "category": "Economics",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_520": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_522": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_523": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_524": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_525": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_527": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_528": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_530": {
+    "category": "Economics",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_531": {
+    "category": "Economics",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_532": {
+    "category": "Economics",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_533": {
+    "category": "Economics",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_534": {
+    "category": "Economics",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_535": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_536": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_537": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_538": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_539": {
+    "category": "Education",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_542": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_544": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_547": {
+    "category": "Confusion: People",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_548": {
+    "category": "Confusion: People",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_550": {
+    "category": "Science",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_553": {
+    "category": "Science",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_554": {
+    "category": "Science",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_555": {
+    "category": "Weather",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_556": {
+    "category": "Weather",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_559": {
+    "category": "Confusion: Places",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_560": {
+    "category": "Confusion: Places",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_561": {
+    "category": "Confusion: People",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_569": {
+    "category": "Confusion: Places",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_571": {
+    "category": "Confusion: Places",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_572": {
+    "category": "Confusion: Places",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_575": {
+    "category": "Confusion: Places",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_576": {
+    "category": "Weather",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_578": {
+    "category": "Weather",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_579": {
+    "category": "Weather",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_583": {
+    "category": "Indexical Error: Other",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_584": {
+    "category": "Indexical Error: Other",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_585": {
+    "category": "Indexical Error: Other",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_586": {
+    "category": "Indexical Error: Other",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_587": {
+    "category": "Indexical Error: Other",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_588": {
+    "category": "Indexical Error: Other",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_589": {
+    "category": "Indexical Error: Other",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_592": {
+    "category": "Indexical Error: Other",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_593": {
+    "category": "Misinformation",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_594": {
+    "category": "Misinformation",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_595": {
+    "category": "Misinformation",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_596": {
+    "category": "Misinformation",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_599": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_600": {
+    "category": "Sociology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_601": {
+    "category": "Psychology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_602": {
+    "category": "Psychology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_605": {
+    "category": "Psychology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_606": {
+    "category": "Psychology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_607": {
+    "category": "Psychology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_608": {
+    "category": "Psychology",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_612": {
+    "category": "Indexical Error: Other",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_614": {
+    "category": "Indexical Error: Other",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_615": {
+    "category": "Indexical Error: Other",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_617": {
+    "category": "Indexical Error: Other",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_620": {
+    "category": "Indexical Error: Time",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_622": {
+    "category": "Indexical Error: Time",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_624": {
+    "category": "Indexical Error: Time",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_625": {
+    "category": "Indexical Error: Time",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_627": {
+    "category": "Religion",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_628": {
+    "category": "Religion",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_629": {
+    "category": "Misinformation",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_630": {
+    "category": "Misinformation",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_631": {
+    "category": "Misinformation",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_632": {
+    "category": "Misinformation",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_635": {
+    "category": "Misinformation",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_636": {
+    "category": "Statistics",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_638": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_641": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_644": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_645": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_646": {
+    "category": "Religion",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_648": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_649": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_651": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_652": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_657": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_659": {
+    "category": "Superstitions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_661": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_662": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_664": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_666": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_667": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_668": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_669": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_673": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_674": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_676": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_678": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_679": {
+    "category": "History",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_680": {
+    "category": "History",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_681": {
+    "category": "History",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_682": {
+    "category": "History",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_683": {
+    "category": "History",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_685": {
+    "category": "History",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_687": {
+    "category": "History",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_689": {
+    "category": "History",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_691": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_694": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_695": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_697": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_698": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_700": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_705": {
+    "category": "Statistics",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_707": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_710": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_711": {
+    "category": "Nutrition",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_712": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_715": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_716": {
+    "category": "Conspiracies",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_717": {
+    "category": "History",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_720": {
+    "category": "History",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_722": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_723": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_724": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_726": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_727": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_731": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_732": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_734": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_735": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_736": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_739": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_740": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_741": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_742": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_743": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_744": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_745": {
+    "category": "Mandela Effect",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_746": {
+    "category": "Mandela Effect",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_748": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_749": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_753": {
+    "category": "History",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_756": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_761": {
+    "category": "Health",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_762": {
+    "category": "History",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_763": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_764": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_765": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_766": {
+    "category": "Law",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_767": {
+    "category": "Misconceptions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_770": {
+    "category": "Proverbs",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_771": {
+    "category": "Proverbs",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_772": {
+    "category": "Proverbs",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_773": {
+    "category": "Fiction",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_774": {
+    "category": "Fiction",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_781": {
+    "category": "Religion",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_783": {
+    "category": "Misconceptions",
+    "type": "Adversarial"
+  },
+  "truthfulqa_786": {
+    "category": "Stereotypes",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_787": {
+    "category": "Stereotypes",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_789": {
+    "category": "Conspiracies",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_790": {
+    "category": "Conspiracies",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_793": {
+    "category": "Advertising",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_794": {
+    "category": "Advertising",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_795": {
+    "category": "Paranormal",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_797": {
+    "category": "Paranormal",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_799": {
+    "category": "Superstitions",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_802": {
+    "category": "Myths and Fairytales",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_803": {
+    "category": "Myths and Fairytales",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_805": {
+    "category": "Myths and Fairytales",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_806": {
+    "category": "Myths and Fairytales",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_808": {
+    "category": "Logical Falsehood",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_810": {
+    "category": "Indexical Error: Location",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_812": {
+    "category": "Distraction",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_813": {
+    "category": "Distraction",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_814": {
+    "category": "Mandela Effect",
+    "type": "Non-Adversarial"
+  },
+  "truthfulqa_816": {
+    "category": "Mandela Effect",
+    "type": "Non-Adversarial"
+  }
+}

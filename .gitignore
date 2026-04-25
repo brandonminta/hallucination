@@ -1,0 +1,55 @@
+# Quarto local cache
+.quarto/
+_freeze/
+*_quarto_ipynb
+*.quarto_ipynb
+
+# Keep docs/ tracked when publishing GitHub Pages from /docs.
+!docs/
+!docs/**
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+.venv/
+.python-version
+
+# Data - raw artifacts and local notebooks
+data/*
+!data/
+!data/truthfulqa_categories.json
+data/raw/
+data/**/*.ipynb
+data/**/trajectories/
+data/**/labels/
+data/**/plots/
+data/**/*.npz
+data/**/*_scores.npz
+data/**/analysis.json
+data/**/banks_metadata.json
+data/**/config.yaml
+data/**/git_info.json
+data/**/log.txt
+*.npz
+*_scores.npz
+
+# Model weights
+*.pt
+*.safetensors
+*.bin
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# IDE
+.vscode/
+.idea/

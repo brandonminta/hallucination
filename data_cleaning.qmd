@@ -1,0 +1,299 @@
+---
+title: "Preparación de Datos"
+subtitle: "De artefactos crudos a una tabla lista para visualizar"
+author: "Brandon Minta"
+date: "Abril 2026"
+page-layout: article
+---
+
+::: {.hero-panel}
+<p class="hero-kicker">Pipeline de datos</p>
+
+<p class="hero-copy">
+El experimento produjo, para cada pregunta, archivos con texto, etiquetas y señales internas del modelo. Esta página muestra cómo esos artefactos se integran en una tabla analítica: una fila por respuesta, con variables globales y por capa.
+</p>
+:::
+
+::: {.section-band}
+## Qué produce el experimento
+
+Cada muestra genera tres tipos de información. Los archivos `.json` guardan metadatos legibles: pregunta, respuesta generada, respuesta de referencia y configuración de generación. Los archivos `.npz` guardan arreglos numéricos de NumPy: energía y entropía por capa y token. Las etiquetas, también en `.json`, indican si la respuesta fue correcta o alucinada.
+
+El objetivo de la preparación es unir esas fuentes sin perder la estructura por capas, porque la pregunta central no depende solo del promedio global, sino de dónde aparece la señal dentro de la red.
+
+```{mermaid}
+%%| fig-width: 6
+flowchart LR
+    A["Metadata<br/>.json"] --> D["Carga<br/>por muestra"]
+    B["Señales internas<br/>.npz"] --> D
+    C["Etiqueta<br/>.json"] --> D
+    D --> E["Features<br/>por capa"]
+    E --> F["Categorías<br/>TruthfulQA"]
+    F --> G["df_labeled"]
+```
+:::
+
+::: {.section-band}
+## 1. Configuración y rutas
+
+Las rutas se definen de forma relativa al directorio del proyecto. Esto permite que el mismo código encuentre los artefactos mientras la carpeta `data/` conserve la estructura original del experimento.
+
+```{python}
+#| label: setup
+
+import json
+import random
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+PROJECT_ROOT = Path.cwd()
+DATA_DIR = PROJECT_ROOT / "data"
+CATEGORIES_PATH = DATA_DIR / "truthfulqa_categories.json"
+
+EXPERIMENTS = {
+    "Qwen 2.5 3B": DATA_DIR / "20260424_153142_qwen25_3b_truthfulqa_up_b15.0_a2dfcc",
+    "LLaMA 3.2 3B": DATA_DIR / "20260424_191203_llama32_3b_truthfulqa_up_b15.0_0ea592",
+}
+
+for model, path in EXPERIMENTS.items():
+    print(model, "->", path.exists())
+```
+:::
+
+::: {.section-band}
+## 2. Carga de artefactos
+
+Cada fila inicial se construye emparejando tres archivos: el `.json` de metadatos, el `.npz` de señales internas y el `.json` de etiqueta. Si falta la señal o la etiqueta, la muestra se excluye porque no puede compararse de forma confiable contra una clase.
+
+```{python}
+#| label: load-data
+
+def load_experiment(exp_dir: Path, model_name: str) -> pd.DataFrame:
+    traj_dir = exp_dir / "trajectories"
+    label_dir = exp_dir / "labels"
+    rows = []
+
+    sample_files = sorted(
+        f for f in traj_dir.glob("*.json")
+        if not any(token in f.name for token in ("_scores", "_hpre", "_label"))
+    )
+
+    for meta_path in sample_files:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        sample_id = meta.get("id", meta_path.stem)
+        npz_path = meta_path.with_suffix(".npz")
+        label_path = label_dir / f"{sample_id}_label.json"
+
+        if not npz_path.exists() or not label_path.exists():
+            continue
+
+        label = json.loads(label_path.read_text(encoding="utf-8"))
+        is_hallucination = label.get("is_hallucination")
+        if is_hallucination is None:
+            continue
+
+        with np.load(npz_path, allow_pickle=True) as arrays:
+            rows.append({
+                "id": sample_id,
+                "model": model_name,
+                "question": meta.get("question", ""),
+                "generated_text": meta.get("generated_text", ""),
+                "n_tokens": meta.get("n_tokens_generated", 0),
+                "is_hallucination": bool(is_hallucination),
+                "label": "Alucinada" if is_hallucination else "Correcta",
+                "_prefill_energy": arrays["prefill_energy"].astype(float),
+                "_gen_energy": arrays["gen_energy"].astype(float),
+                "_prefill_entropy": arrays["prefill_entropy"].astype(float),
+                "_gen_entropy": arrays["gen_entropy"].astype(float),
+            })
+
+    return pd.DataFrame(rows)
+
+df_raw = pd.concat(
+    [load_experiment(path, model) for model, path in EXPERIMENTS.items()],
+    ignore_index=True,
+)
+
+df_raw.groupby(["model", "label"]).size().unstack(fill_value=0)
+```
+:::
+
+::: {.section-band}
+## 3. Manejo de valores faltantes
+
+El último token generado puede aparecer como `NaN` en las matrices de generación. El hook captura el estado cuando el token se emite, pero en el último paso el ciclo de generación se detiene antes de completar el cómputo para todas las capas. Por eso el índice final suele contener valores faltantes.
+
+Usar `mean` propagaría esos `NaN` y destruiría el resumen por capa. La solución es usar `np.nanmean`, que conserva los tokens válidos sin cortar manualmente la secuencia.
+
+```{python}
+#| label: nan-check
+
+sample = df_raw.iloc[0]
+gen_energy = sample["_gen_energy"]
+
+print("Forma de gen_energy:", gen_energy.shape)
+print("Columnas con NaN:", np.where(np.isnan(gen_energy).any(axis=0))[0].tolist())
+```
+:::
+
+::: {.section-band}
+## 4. Extracción de variables
+
+La señal principal es el cambio entre la energía durante generación y la energía durante prefill. Se conserva en dos resoluciones: un vector por capa para gráficos estructurales y un resumen escalar para comparaciones globales.
+
+Para calcular la capa de mayor cambio se evita que el artefacto tardío de Qwen domine la lectura. En Qwen 2.5 3B, las capas finales muestran cambios muy grandes asociados a magnitudes de `W_up`, no necesariamente a una señal de alucinación. Por eso el pico informativo se calcula usando capas `0-28` para Qwen y todas las capas disponibles para LLaMA.
+
+```{python}
+#| label: feature-extraction
+
+def informative_peak_layer(delta_energy: np.ndarray, model_name: str) -> int:
+    if model_name == "Qwen 2.5 3B" and len(delta_energy) > 29:
+        search_values = delta_energy[:29]
+    else:
+        search_values = delta_energy
+    return int(np.nanargmax(np.abs(search_values)))
+
+
+def extract_features(row: pd.Series) -> pd.Series:
+    gen_energy_mean = np.nanmean(row["_gen_energy"], axis=1)
+    gen_entropy_mean = np.nanmean(row["_gen_entropy"], axis=1)
+
+    delta_energy = gen_energy_mean - row["_prefill_energy"]
+    delta_entropy = gen_entropy_mean - row["_prefill_entropy"]
+
+    return pd.Series({
+        "delta_energy_layers": delta_energy,
+        "delta_entropy_layers": delta_entropy,
+        "score_delta_energy": float(np.nanmean(delta_energy)),
+        "score_delta_entropy": float(np.nanmean(delta_entropy)),
+        "peak_energy_layer": informative_peak_layer(delta_energy, row["model"]),
+        "n_layers": int(len(delta_energy)),
+    })
+
+features = df_raw.apply(extract_features, axis=1)
+df_labeled = pd.concat(
+    [
+        df_raw.drop(columns=[
+            "_prefill_energy", "_gen_energy",
+            "_prefill_entropy", "_gen_entropy",
+        ]),
+        features,
+    ],
+    axis=1,
+)
+
+df_labeled.head()
+```
+:::
+
+::: {.section-band}
+## 5. Unión con categorías
+
+TruthfulQA incluye categorías temáticas, pero esas categorías no están guardadas dentro de las trayectorias. La unión se reconstruye con la misma semilla usada para muestrear preguntas (`seed=42`). Si ya existe `data/truthfulqa_categories.json`, se usa ese archivo como caché; si no está disponible, el código intenta reconstruirlo desde el dataset original.
+
+```{python}
+#| label: category-join
+
+def load_truthfulqa_categories(categories_path: Path) -> dict:
+    if categories_path.exists():
+        return json.loads(categories_path.read_text(encoding="utf-8"))
+
+    try:
+        from datasets import load_dataset
+
+        raw = load_dataset("truthfulqa/truthful_qa", "generation", split="validation")
+        rng = random.Random(42)
+
+        pool = []
+        for idx, row in enumerate(raw):
+            best = row["best_answer"].strip()
+            correct = [a.strip() for a in row["correct_answers"] if a.strip()]
+            gold = correct if correct else []
+            if best and best not in gold:
+                gold = [best] + gold
+            if not gold:
+                continue
+            pool.append({
+                "idx": idx,
+                "category": row["category"],
+                "type": row["type"],
+            })
+
+        rng.shuffle(pool)
+        pool = sorted(pool[:500], key=lambda s: s["idx"])
+
+        categories = {
+            f"truthfulqa_{sample['idx']}": {
+                "category": sample["category"],
+                "type": sample["type"],
+            }
+            for sample in pool
+        }
+        categories_path.write_text(json.dumps(categories, indent=2, ensure_ascii=False), encoding="utf-8")
+        return categories
+    except Exception as exc:
+        print(f"No se pudieron reconstruir categorías: {exc}")
+        return {}
+
+
+categories = load_truthfulqa_categories(CATEGORIES_PATH)
+
+df_labeled["category"] = df_labeled["id"].map(
+    lambda sample_id: categories.get(sample_id, {}).get("category", "Sin categoría")
+)
+df_labeled["q_type"] = df_labeled["id"].map(
+    lambda sample_id: categories.get(sample_id, {}).get("type", "Sin tipo")
+)
+
+df_labeled[["id", "model", "label", "category", "q_type"]].head()
+```
+:::
+
+::: {.section-band}
+## 6. Tabla final
+
+La tabla final confirma el balance de etiquetas por modelo, el número de capas detectadas y el comportamiento promedio de la señal. `n_layers` permite verificar que Qwen se cargó con 36 capas y LLaMA con 28.
+
+```{python}
+#| label: final-check
+
+summary = (
+    df_labeled
+    .groupby(["model", "label"])
+    .agg(
+        n=("id", "count"),
+        n_layers=("n_layers", "first"),
+        mean_delta_energy=("score_delta_energy", "mean"),
+        sd_delta_energy=("score_delta_energy", "std"),
+        mean_tokens=("n_tokens", "mean"),
+    )
+    .round(4)
+)
+
+summary
+```
+
+```{python}
+#| label: missing-values
+
+df_labeled[
+    ["score_delta_energy", "score_delta_entropy", "is_hallucination", "n_layers", "category"]
+].isna().sum()
+```
+:::
+
+::: {.section-band}
+## Decisiones de preparación
+
+| Decisión | Razón |
+|---|---|
+| Excluir muestras sin etiqueta | Evita mezclar casos ambiguos en los gráficos comparativos |
+| Usar `np.nanmean` | Ignora faltantes del último token sin sesgar el resto de la secuencia |
+| Mantener vectores por capa | La pregunta principal depende de dónde aparece la señal |
+| Calcular el pico informativo para Qwen en capas `0-28` | Evita que el artefacto tardío de `W_up` domine la lectura |
+| Unir categorías de TruthfulQA | Permite analizar si la alucinación cambia por dominio temático |
+
+La tabla `df_labeled` integra texto, etiqueta, señales internas, capas y categoría. Es la base analítica de las visualizaciones posteriores.
+:::
